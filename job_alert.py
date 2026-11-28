@@ -410,7 +410,9 @@ def save_seen(seen: list[str]) -> None:
 
 def find_new_jobs(seen: set[str]) -> dict[str, dict[str, str]]:
     new_jobs: dict[str, dict[str, str]] = {}
-    for kw in SEARCH_KEYWORDS:
+    # Random order each run, so if LinkedIn starts blocking partway through,
+    # it isn't always the same searches that get missed.
+    for kw in random.sample(SEARCH_KEYWORDS, k=len(SEARCH_KEYWORDS)):
         for loc in LOCATIONS:
             for job in fetch_jobs(kw, loc):
                 if job["id"] in seen or job["id"] in new_jobs:
